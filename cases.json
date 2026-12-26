@@ -1,0 +1,512 @@
+{
+  "TC-10": {
+    "title": "Trigger an enabled alarm once",
+    "requirements": "REQ-05",
+    "scenarios": "SC-05",
+    "techniques": "ST, BVA",
+    "evidence": "E-10",
+    "runs": 3,
+    "steps": [
+      [
+        "RESET",
+        "CLOCK 2026-06-15 12:00:00"
+      ],
+      [
+        "TIME 06:59:58",
+        "CLOCK 2026-06-15 06:59:58"
+      ],
+      [
+        "MODE",
+        "ALARM 06:30 OFF"
+      ],
+      [
+        "ALARM 07:00 ON",
+        "ALARM 07:00 ON"
+      ],
+      [
+        "MODE",
+        "SW 0 ZERO"
+      ],
+      [
+        "MODE",
+        "CLOCK 2026-06-15 06:59:58"
+      ],
+      [
+        "TICK",
+        "CLOCK 2026-06-15 06:59:59"
+      ],
+      [
+        "TICK",
+        "CLOCK 2026-06-15 07:00:00 RING"
+      ],
+      [
+        "TICK",
+        "CLOCK 2026-06-15 07:00:01"
+      ],
+      [
+        "RESET",
+        "CLOCK 2026-06-15 12:00:00"
+      ]
+    ]
+  },
+  "TC-11": {
+    "title": "Suppress a disabled alarm",
+    "requirements": "REQ-05",
+    "scenarios": "SC-05",
+    "techniques": "ST, BVA",
+    "evidence": "E-11",
+    "runs": 1,
+    "steps": [
+      [
+        "RESET",
+        "CLOCK 2026-06-15 12:00:00"
+      ],
+      [
+        "TIME 06:59:58",
+        "CLOCK 2026-06-15 06:59:58"
+      ],
+      [
+        "MODE",
+        "ALARM 06:30 OFF"
+      ],
+      [
+        "ALARM 07:00 OFF",
+        "ALARM 07:00 OFF"
+      ],
+      [
+        "MODE",
+        "SW 0 ZERO"
+      ],
+      [
+        "MODE",
+        "CLOCK 2026-06-15 06:59:58"
+      ],
+      [
+        "TICK",
+        "CLOCK 2026-06-15 06:59:59"
+      ],
+      [
+        "TICK",
+        "CLOCK 2026-06-15 07:00:00"
+      ],
+      [
+        "TICK",
+        "CLOCK 2026-06-15 07:00:01"
+      ],
+      [
+        "RESET",
+        "CLOCK 2026-06-15 12:00:00"
+      ]
+    ]
+  },
+  "TC-03": {
+    "title": "Cross midnight on New Year’s Eve",
+    "requirements": "REQ-01, REQ-04",
+    "scenarios": "SC-01, SC-04",
+    "techniques": "BVA, ST",
+    "evidence": "E-03",
+    "runs": 1,
+    "steps": [
+      [
+        "RESET",
+        "CLOCK 2026-06-15 12:00:00"
+      ],
+      [
+        "TIME 23:59:59",
+        "CLOCK 2026-06-15 23:59:59"
+      ],
+      [
+        "DATE 2026-12-31",
+        "CLOCK 2026-12-31 23:59:59"
+      ],
+      [
+        "TICK",
+        "CLOCK 2027-01-01 00:00:00"
+      ],
+      [
+        "RESET",
+        "CLOCK 2026-06-15 12:00:00"
+      ]
+    ]
+  },
+  "TC-08": {
+    "title": "Enter leap day automatically",
+    "requirements": "REQ-04",
+    "scenarios": "SC-04",
+    "techniques": "BVA, ST",
+    "evidence": "E-08",
+    "runs": 1,
+    "steps": [
+      [
+        "RESET",
+        "CLOCK 2026-06-15 12:00:00"
+      ],
+      [
+        "DATE 2028-02-28",
+        "CLOCK 2028-02-28 12:00:00"
+      ],
+      [
+        "TIME 23:59:59",
+        "CLOCK 2028-02-28 23:59:59"
+      ],
+      [
+        "TICK",
+        "CLOCK 2028-02-29 00:00:00"
+      ],
+      [
+        "RESET",
+        "CLOCK 2026-06-15 12:00:00"
+      ]
+    ]
+  },
+  "TC-09": {
+    "title": "Skip leap day in a common year",
+    "requirements": "REQ-04",
+    "scenarios": "SC-04",
+    "techniques": "BVA, ST",
+    "evidence": "E-09",
+    "runs": 1,
+    "steps": [
+      [
+        "RESET",
+        "CLOCK 2026-06-15 12:00:00"
+      ],
+      [
+        "DATE 2027-02-28",
+        "CLOCK 2027-02-28 12:00:00"
+      ],
+      [
+        "TIME 23:59:59",
+        "CLOCK 2027-02-28 23:59:59"
+      ],
+      [
+        "TICK",
+        "CLOCK 2027-03-01 00:00:00"
+      ],
+      [
+        "RESET",
+        "CLOCK 2026-06-15 12:00:00"
+      ]
+    ]
+  },
+  "TC-01": {
+    "title": "Save an ordinary afternoon time",
+    "requirements": "REQ-01",
+    "scenarios": "SC-01",
+    "techniques": "EP",
+    "evidence": "E-01",
+    "runs": 1,
+    "steps": [
+      [
+        "RESET",
+        "CLOCK 2026-06-15 12:00:00"
+      ],
+      [
+        "TIME 14:35:27",
+        "CLOCK 2026-06-15 14:35:27"
+      ],
+      [
+        "RESET",
+        "CLOCK 2026-06-15 12:00:00"
+      ]
+    ]
+  },
+  "TC-02": {
+    "title": "Save the minimum time",
+    "requirements": "REQ-01",
+    "scenarios": "SC-01",
+    "techniques": "EP, BVA",
+    "evidence": "E-02",
+    "runs": 1,
+    "steps": [
+      [
+        "RESET",
+        "CLOCK 2026-06-15 12:00:00"
+      ],
+      [
+        "TIME 00:00:00",
+        "CLOCK 2026-06-15 00:00:00"
+      ],
+      [
+        "RESET",
+        "CLOCK 2026-06-15 12:00:00"
+      ]
+    ]
+  },
+  "TC-04": {
+    "title": "Reject hour 24",
+    "requirements": "REQ-02",
+    "scenarios": "SC-02",
+    "techniques": "EP, BVA",
+    "evidence": "E-04",
+    "runs": 1,
+    "steps": [
+      [
+        "RESET",
+        "CLOCK 2026-06-15 12:00:00"
+      ],
+      [
+        "TIME 24:59:59",
+        "CLOCK 2026-06-15 12:00:00 ERR"
+      ],
+      [
+        "RESET",
+        "CLOCK 2026-06-15 12:00:00"
+      ]
+    ]
+  },
+  "TC-05": {
+    "title": "Reject minute 60",
+    "requirements": "REQ-02",
+    "scenarios": "SC-02",
+    "techniques": "EP, BVA",
+    "evidence": "E-05",
+    "runs": 1,
+    "steps": [
+      [
+        "RESET",
+        "CLOCK 2026-06-15 12:00:00"
+      ],
+      [
+        "TIME 23:60:59",
+        "CLOCK 2026-06-15 12:00:00 ERR"
+      ],
+      [
+        "RESET",
+        "CLOCK 2026-06-15 12:00:00"
+      ]
+    ]
+  },
+  "TC-06": {
+    "title": "Accept February 29 in a leap year",
+    "requirements": "REQ-03",
+    "scenarios": "SC-03",
+    "techniques": "EP",
+    "evidence": "E-06",
+    "runs": 1,
+    "steps": [
+      [
+        "RESET",
+        "CLOCK 2026-06-15 12:00:00"
+      ],
+      [
+        "DATE 2028-02-29",
+        "CLOCK 2028-02-29 12:00:00"
+      ],
+      [
+        "RESET",
+        "CLOCK 2026-06-15 12:00:00"
+      ]
+    ]
+  },
+  "TC-07": {
+    "title": "Reject February 29 in a common year",
+    "requirements": "REQ-03",
+    "scenarios": "SC-03",
+    "techniques": "EP",
+    "evidence": "E-07",
+    "runs": 1,
+    "steps": [
+      [
+        "RESET",
+        "CLOCK 2026-06-15 12:00:00"
+      ],
+      [
+        "DATE 2027-02-29",
+        "CLOCK 2026-06-15 12:00:00 ERR"
+      ],
+      [
+        "RESET",
+        "CLOCK 2026-06-15 12:00:00"
+      ]
+    ]
+  },
+  "TC-12": {
+    "title": "Pause, resume and clear an interval",
+    "requirements": "REQ-06",
+    "scenarios": "SC-06",
+    "techniques": "ST",
+    "evidence": "E-12",
+    "runs": 1,
+    "steps": [
+      [
+        "RESET",
+        "CLOCK 2026-06-15 12:00:00"
+      ],
+      [
+        "MODE",
+        "ALARM 06:30 OFF"
+      ],
+      [
+        "MODE",
+        "SW 0 ZERO"
+      ],
+      [
+        "TOGGLE",
+        "SW 0 RUN"
+      ],
+      [
+        "TICK",
+        "SW 1 RUN"
+      ],
+      [
+        "TICK",
+        "SW 2 RUN"
+      ],
+      [
+        "TOGGLE",
+        "SW 2 PAUSE"
+      ],
+      [
+        "TICK",
+        "SW 2 PAUSE"
+      ],
+      [
+        "TOGGLE",
+        "SW 2 RUN"
+      ],
+      [
+        "TICK",
+        "SW 3 RUN"
+      ],
+      [
+        "TOGGLE",
+        "SW 3 PAUSE"
+      ],
+      [
+        "CLEAR",
+        "SW 0 ZERO"
+      ],
+      [
+        "RESET",
+        "CLOCK 2026-06-15 12:00:00"
+      ]
+    ]
+  },
+  "TC-13": {
+    "title": "Protect a running count from CLEAR",
+    "requirements": "REQ-06",
+    "scenarios": "SC-06",
+    "techniques": "ST",
+    "evidence": "E-13",
+    "runs": 1,
+    "steps": [
+      [
+        "RESET",
+        "CLOCK 2026-06-15 12:00:00"
+      ],
+      [
+        "MODE",
+        "ALARM 06:30 OFF"
+      ],
+      [
+        "MODE",
+        "SW 0 ZERO"
+      ],
+      [
+        "TOGGLE",
+        "SW 0 RUN"
+      ],
+      [
+        "TICK",
+        "SW 1 RUN"
+      ],
+      [
+        "CLEAR",
+        "SW 1 RUN"
+      ],
+      [
+        "TICK",
+        "SW 2 RUN"
+      ],
+      [
+        "RESET",
+        "CLOCK 2026-06-15 12:00:00"
+      ]
+    ]
+  },
+  "TC-14": {
+    "title": "Keep counting away from the stopwatch face",
+    "requirements": "REQ-07",
+    "scenarios": "SC-07",
+    "techniques": "ST",
+    "evidence": "E-14",
+    "runs": 1,
+    "steps": [
+      [
+        "RESET",
+        "CLOCK 2026-06-15 12:00:00"
+      ],
+      [
+        "MODE",
+        "ALARM 06:30 OFF"
+      ],
+      [
+        "MODE",
+        "SW 0 ZERO"
+      ],
+      [
+        "TOGGLE",
+        "SW 0 RUN"
+      ],
+      [
+        "TICK",
+        "SW 1 RUN"
+      ],
+      [
+        "MODE",
+        "CLOCK 2026-06-15 12:00:01"
+      ],
+      [
+        "TICK",
+        "CLOCK 2026-06-15 12:00:02"
+      ],
+      [
+        "TICK",
+        "CLOCK 2026-06-15 12:00:03"
+      ],
+      [
+        "MODE",
+        "ALARM 06:30 OFF"
+      ],
+      [
+        "MODE",
+        "SW 3 RUN"
+      ],
+      [
+        "RESET",
+        "CLOCK 2026-06-15 12:00:00"
+      ]
+    ]
+  },
+  "TC-15": {
+    "title": "Cycle through all three modes",
+    "requirements": "REQ-08",
+    "scenarios": "SC-08",
+    "techniques": "ST",
+    "evidence": "E-15",
+    "runs": 1,
+    "steps": [
+      [
+        "RESET",
+        "CLOCK 2026-06-15 12:00:00"
+      ],
+      [
+        "MODE",
+        "ALARM 06:30 OFF"
+      ],
+      [
+        "MODE",
+        "SW 0 ZERO"
+      ],
+      [
+        "MODE",
+        "CLOCK 2026-06-15 12:00:00"
+      ],
+      [
+        "RESET",
+        "CLOCK 2026-06-15 12:00:00"
+      ]
+    ]
+  }
+}

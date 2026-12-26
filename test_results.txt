@@ -1,0 +1,185 @@
+DW-1 v1.0 | Python 3.12.16 | black-box functional tests
+Smoke check (excluded from case totals)
+   1. RESET                | CLOCK 2026-06-15 12:00:00
+   2. MODE                 | ALARM 06:30 OFF
+   3. MODE                 | SW 0 ZERO
+   4. MODE                 | CLOCK 2026-06-15 12:00:00
+   5. TICK                 | CLOCK 2026-06-15 12:00:01
+   6. RESET                | CLOCK 2026-06-15 12:00:00
+Smoke: PASS
+
+TC-10 / E-10  Trigger an enabled alarm once
+  Trial 1 of 3
+   1. RESET                | CLOCK 2026-06-15 12:00:00
+   2. TIME 06:59:58        | CLOCK 2026-06-15 06:59:58
+   3. MODE                 | ALARM 06:30 OFF
+   4. ALARM 07:00 ON       | ALARM 07:00 ON
+   5. MODE                 | SW 0 ZERO
+   6. MODE                 | CLOCK 2026-06-15 06:59:58
+   7. TICK                 | CLOCK 2026-06-15 06:59:59
+   8. TICK                 | CLOCK 2026-06-15 07:00:00 RING
+   9. TICK                 | CLOCK 2026-06-15 07:00:01
+  10. RESET                | CLOCK 2026-06-15 12:00:00
+  Trial 2 of 3
+   1. RESET                | CLOCK 2026-06-15 12:00:00
+   2. TIME 06:59:58        | CLOCK 2026-06-15 06:59:58
+   3. MODE                 | ALARM 06:30 OFF
+   4. ALARM 07:00 ON       | ALARM 07:00 ON
+   5. MODE                 | SW 0 ZERO
+   6. MODE                 | CLOCK 2026-06-15 06:59:58
+   7. TICK                 | CLOCK 2026-06-15 06:59:59
+   8. TICK                 | CLOCK 2026-06-15 07:00:00 RING
+   9. TICK                 | CLOCK 2026-06-15 07:00:01
+  10. RESET                | CLOCK 2026-06-15 12:00:00
+  Trial 3 of 3
+   1. RESET                | CLOCK 2026-06-15 12:00:00
+   2. TIME 06:59:58        | CLOCK 2026-06-15 06:59:58
+   3. MODE                 | ALARM 06:30 OFF
+   4. ALARM 07:00 ON       | ALARM 07:00 ON
+   5. MODE                 | SW 0 ZERO
+   6. MODE                 | CLOCK 2026-06-15 06:59:58
+   7. TICK                 | CLOCK 2026-06-15 06:59:59
+   8. TICK                 | CLOCK 2026-06-15 07:00:00 RING
+   9. TICK                 | CLOCK 2026-06-15 07:00:01
+  10. RESET                | CLOCK 2026-06-15 12:00:00
+  Identical complete traces: True
+  PASS  REQ-05
+
+TC-11 / E-11  Suppress a disabled alarm
+  Trial 1 of 1
+   1. RESET                | CLOCK 2026-06-15 12:00:00
+   2. TIME 06:59:58        | CLOCK 2026-06-15 06:59:58
+   3. MODE                 | ALARM 06:30 OFF
+   4. ALARM 07:00 OFF      | ALARM 07:00 OFF
+   5. MODE                 | SW 0 ZERO
+   6. MODE                 | CLOCK 2026-06-15 06:59:58
+   7. TICK                 | CLOCK 2026-06-15 06:59:59
+   8. TICK                 | CLOCK 2026-06-15 07:00:00
+   9. TICK                 | CLOCK 2026-06-15 07:00:01
+  10. RESET                | CLOCK 2026-06-15 12:00:00
+  PASS  REQ-05
+
+TC-03 / E-03  Cross midnight on New Year’s Eve
+  Trial 1 of 1
+   1. RESET                | CLOCK 2026-06-15 12:00:00
+   2. TIME 23:59:59        | CLOCK 2026-06-15 23:59:59
+   3. DATE 2026-12-31      | CLOCK 2026-12-31 23:59:59
+   4. TICK                 | CLOCK 2027-01-01 00:00:00
+   5. RESET                | CLOCK 2026-06-15 12:00:00
+  PASS  REQ-01, REQ-04
+
+TC-08 / E-08  Enter leap day automatically
+  Trial 1 of 1
+   1. RESET                | CLOCK 2026-06-15 12:00:00
+   2. DATE 2028-02-28      | CLOCK 2028-02-28 12:00:00
+   3. TIME 23:59:59        | CLOCK 2028-02-28 23:59:59
+   4. TICK                 | CLOCK 2028-02-29 00:00:00
+   5. RESET                | CLOCK 2026-06-15 12:00:00
+  PASS  REQ-04
+
+TC-09 / E-09  Skip leap day in a common year
+  Trial 1 of 1
+   1. RESET                | CLOCK 2026-06-15 12:00:00
+   2. DATE 2027-02-28      | CLOCK 2027-02-28 12:00:00
+   3. TIME 23:59:59        | CLOCK 2027-02-28 23:59:59
+   4. TICK                 | CLOCK 2027-03-01 00:00:00
+   5. RESET                | CLOCK 2026-06-15 12:00:00
+  PASS  REQ-04
+
+TC-01 / E-01  Save an ordinary afternoon time
+  Trial 1 of 1
+   1. RESET                | CLOCK 2026-06-15 12:00:00
+   2. TIME 14:35:27        | CLOCK 2026-06-15 14:35:27
+   3. RESET                | CLOCK 2026-06-15 12:00:00
+  PASS  REQ-01
+
+TC-02 / E-02  Save the minimum time
+  Trial 1 of 1
+   1. RESET                | CLOCK 2026-06-15 12:00:00
+   2. TIME 00:00:00        | CLOCK 2026-06-15 00:00:00
+   3. RESET                | CLOCK 2026-06-15 12:00:00
+  PASS  REQ-01
+
+TC-04 / E-04  Reject hour 24
+  Trial 1 of 1
+   1. RESET                | CLOCK 2026-06-15 12:00:00
+   2. TIME 24:59:59        | CLOCK 2026-06-15 12:00:00 ERR
+   3. RESET                | CLOCK 2026-06-15 12:00:00
+  PASS  REQ-02
+
+TC-05 / E-05  Reject minute 60
+  Trial 1 of 1
+   1. RESET                | CLOCK 2026-06-15 12:00:00
+   2. TIME 23:60:59        | CLOCK 2026-06-15 12:00:00 ERR
+   3. RESET                | CLOCK 2026-06-15 12:00:00
+  PASS  REQ-02
+
+TC-06 / E-06  Accept February 29 in a leap year
+  Trial 1 of 1
+   1. RESET                | CLOCK 2026-06-15 12:00:00
+   2. DATE 2028-02-29      | CLOCK 2028-02-29 12:00:00
+   3. RESET                | CLOCK 2026-06-15 12:00:00
+  PASS  REQ-03
+
+TC-07 / E-07  Reject February 29 in a common year
+  Trial 1 of 1
+   1. RESET                | CLOCK 2026-06-15 12:00:00
+   2. DATE 2027-02-29      | CLOCK 2026-06-15 12:00:00 ERR
+   3. RESET                | CLOCK 2026-06-15 12:00:00
+  PASS  REQ-03
+
+TC-12 / E-12  Pause, resume and clear an interval
+  Trial 1 of 1
+   1. RESET                | CLOCK 2026-06-15 12:00:00
+   2. MODE                 | ALARM 06:30 OFF
+   3. MODE                 | SW 0 ZERO
+   4. TOGGLE               | SW 0 RUN
+   5. TICK                 | SW 1 RUN
+   6. TICK                 | SW 2 RUN
+   7. TOGGLE               | SW 2 PAUSE
+   8. TICK                 | SW 2 PAUSE
+   9. TOGGLE               | SW 2 RUN
+  10. TICK                 | SW 3 RUN
+  11. TOGGLE               | SW 3 PAUSE
+  12. CLEAR                | SW 0 ZERO
+  13. RESET                | CLOCK 2026-06-15 12:00:00
+  PASS  REQ-06
+
+TC-13 / E-13  Protect a running count from CLEAR
+  Trial 1 of 1
+   1. RESET                | CLOCK 2026-06-15 12:00:00
+   2. MODE                 | ALARM 06:30 OFF
+   3. MODE                 | SW 0 ZERO
+   4. TOGGLE               | SW 0 RUN
+   5. TICK                 | SW 1 RUN
+   6. CLEAR                | SW 1 RUN
+   7. TICK                 | SW 2 RUN
+   8. RESET                | CLOCK 2026-06-15 12:00:00
+  PASS  REQ-06
+
+TC-14 / E-14  Keep counting away from the stopwatch face
+  Trial 1 of 1
+   1. RESET                | CLOCK 2026-06-15 12:00:00
+   2. MODE                 | ALARM 06:30 OFF
+   3. MODE                 | SW 0 ZERO
+   4. TOGGLE               | SW 0 RUN
+   5. TICK                 | SW 1 RUN
+   6. MODE                 | CLOCK 2026-06-15 12:00:01
+   7. TICK                 | CLOCK 2026-06-15 12:00:02
+   8. TICK                 | CLOCK 2026-06-15 12:00:03
+   9. MODE                 | ALARM 06:30 OFF
+  10. MODE                 | SW 3 RUN
+  11. RESET                | CLOCK 2026-06-15 12:00:00
+  PASS  REQ-07
+
+TC-15 / E-15  Cycle through all three modes
+  Trial 1 of 1
+   1. RESET                | CLOCK 2026-06-15 12:00:00
+   2. MODE                 | ALARM 06:30 OFF
+   3. MODE                 | SW 0 ZERO
+   4. MODE                 | CLOCK 2026-06-15 12:00:00
+   5. RESET                | CLOCK 2026-06-15 12:00:00
+  PASS  REQ-08
+
+Cases: 15 | Pass: 15 | Fail: 0
+Trials: 17 | Display replies: 110 (including resets)
